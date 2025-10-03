@@ -1,0 +1,71 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper function to check if a user has the 'designer' role
+    function isDesigner(userId) {
+      return get(/databases/$(database)/documents/users/$(userId)).data.role == 'designer';
+    }
+
+    // Rules for User Profiles
+    match /users/{userId} {
+      // Allow any authenticated user to read profiles (needed for designers to list clients and clients to see designer availability)
+      allow read: if request.auth != null;
+      
+      // Allow user creation if the user is creating their own profile.
+      allow create: if request.auth.uid == userId;
+      
+      // Allow a user to update their own profile, or a designer to update any client's profile.
+      allow update: if request.auth.uid == userId || isDesigner(request.auth.uid);
+
+      // Only designers can delete client user profiles.
+      allow delete: if isDesigner(request.auth.uid);
+    }
+
+    // Rules for Services
+    match /services/{serviceId} {
+      // Any authenticated user can read services (clients need to see them to book)
+      allow read: if request.auth != null;
+      
+      // Only the owning designer can write (create, update, delete) services.
+      allow write: if isDesigner(request.auth.uid) && request.resource.data.designerId == request.auth.uid;
+    }
+    
+    // Rules for Manual Clients (clients without login)
+    match /clients/{clientId} {
+      // Only the owning designer can read or write their manual clients.
+      allow read, write: if isDesigner(request.auth.uid) && resource.data.designerId == request.auth.uid;
+      allow create: if isDesigner(request.auth.uid) && request.resource.data.designerId == request.auth.uid;
+    }
+
+    // Rules for Appointments
+    match /appointments/{appointmentId} {
+      // A user can read an appointment if they are the client or the designer for it.
+      allow read: if request.auth.uid == resource.data.clientId || request.auth.uid == resource.data.designerId;
+      
+      // Allow creation if the user is the client making the request, or if the user is a designer.
+      allow create: if (request.auth.uid == request.resource.data.clientId) || 
+                       (isDesigner(request.auth.uid) && request.auth.uid == request.resource.data.designerId);
+      
+      // Allow updates if the user is the client or the designer for that appointment.
+      allow update: if request.auth.uid == resource.data.clientId || 
+                       (isDesigner(request.auth.uid) && request.auth.uid == resource.data.designerId);
+                       
+      // Only the designer can delete an appointment record.
+      allow delete: if isDesigner(request.auth.uid) && request.auth.uid == resource.data.designerId;
+    }
+    
+    // Rules for Financial Expenses
+    match /expenses/{expenseId} {
+      // Only the owning designer can manage their expenses.
+      function isOwner() {
+        return isDesigner(request.auth.uid) && resource.data.designerId == request.auth.uid;
+      }
+      
+      allow read, update, delete: if isOwner();
+      allow create: if isDesigner(request.auth.uid) && request.resource.data.designerId == request.auth.uid;
+    }
+  }
+}

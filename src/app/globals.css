@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 96%; /* #F5F5F5 Very light gray */
+    --foreground: 240 10% 3.9%; /* Standard dark text */
+
+    --muted: 240 4.8% 90%; /* Slightly darker than background for muted elements */
+    --muted-foreground: 240 3.8% 46.1%; /* Muted text */
+
+    --popover: 0 0% 100%; /* White */
+    --popover-foreground: 240 10% 3.9%;
+
+    --card: 0 0% 100%; /* White */
+    --card-foreground: 240 10% 3.9%;
+
+    --border: 240 5.9% 88%; /* Light gray border */
+    --input: 240 5.9% 88%; /* Light gray input background */
+
+    --primary: 270 39% 81%; /* #D0B8E3 Muted Lavender */
+    --primary-foreground: 270 20% 25%; /* Darker purple for contrast on primary */
+
+    --secondary: 270 39% 90%; /* Lighter lavender for secondary elements */
+    --secondary-foreground: 270 20% 25%; /* Darker purple for contrast on secondary */
+
+    --accent: 10 51% 80%; /* #E6B8AF Soft Rose */
+    --accent-foreground: 10 30% 25%; /* Darker rose/brown for contrast on accent */
+
+    --destructive: 0 72% 51%; /* Adjusted destructive red for better visibility */
+    --destructive-foreground: 0 0% 98%; /* White text on destructive */
+
+    --ring: 270 39% 70%; /* Ring color related to primary, slightly darker */
+    --radius: 0.5rem;
+
+    /* Sidebar specific colors (can be same as main theme or different) */
+    --sidebar-background: 0 0% 98%; /* Slightly off-white for sidebar */
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 270 39% 75%; /* Primary color for active items in sidebar */
+    --sidebar-primary-foreground: 270 20% 20%;
+    --sidebar-accent: 270 39% 88%; /* Accent for hover states in sidebar */
+    --sidebar-accent-foreground: 270 20% 25%;
+    --sidebar-border: 240 5.9% 85%;
+    --sidebar-ring: 270 39% 65%;
+
+     /* Chart colors - can be adjusted if charts are used extensively */
+    --chart-1: 270 50% 65%; /* Variations of primary/accent */
+    --chart-2: 10 60% 70%;
+    --chart-3: 270 30% 70%;
+    --chart-4: 10 40% 75%;
+    --chart-5: 210 50% 60%; /* A contrasting blue if needed */
+  }
+
+  .dark {
+    /* Dark theme (basic setup, can be refined if dark mode is a priority) */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+
+    --primary: 270 39% 75%; /* Lavender, slightly brighter for dark mode */
+    --primary-foreground: 270 20% 90%; /* Lighter text on primary */
+
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --accent: 10 51% 70%; /* Soft Rose, slightly adjusted for dark mode */
+    --accent-foreground: 10 30% 90%; /* Lighter text on accent */
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --ring: 270 39% 65%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 270 39% 70%;
+    --sidebar-primary-foreground: 270 20% 95%;
+    --sidebar-accent: 240 3.7% 20%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 270 39% 60%;
+
+    --chart-1: 270 50% 70%;
+    --chart-2: 10 60% 75%;
+    --chart-3: 270 30% 75%;
+    --chart-4: 10 40% 80%;
+    --chart-5: 210 50% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1; /* Enable common ligatures */
+  }
+}

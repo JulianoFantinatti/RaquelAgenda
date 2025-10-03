@@ -1,0 +1,45 @@
+# Local environment variables
+.env.local
+.env.*.local
+!.env.example
+
+# Next.js build output
+.next/
+out/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# macOS
+.DS_Store
+
+# Firebase (local emulators, debug logs)
+.firebase/
+firebase-debug.log
+database-debug.log
+firestore-debug.log
+storage-debug.log
+ui-debug.log
+hosting-debug.log
+*.firebase.*.log
+
+# Build output directories often named 'dist' or 'build' by other tools
+dist/
+build/
+
+# Log files
+logs
+*.log
+*.log.*
+
+# Editor/IDE specific files (optional, but good practice)
+# .vscode/ (Keeping settings.json as per project structure, but often other .vscode files are user-specific)
+# .idea/
+# *.sublime-project
+# *.sublime-workspace
+
+# Coverage directory
+coverage/
